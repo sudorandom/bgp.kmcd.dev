@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Activity, Database, Search, Moon, Sun, ShieldAlert, AlertTriangle, RadioTower } from 'lucide-react';
+import { Activity, Database, Search, Moon, Sun, AlertTriangle, RadioTower } from 'lucide-react';
 
 // --- MOCK DATA SIMULATION ---
-const MOCK_ASN_INDEX = {
+const MOCK_ASN_INDEX: Record<string, string> = {
   '15169': 'Google LLC',
   '13335': 'Cloudflare, Inc.',
   '2914': 'NTT America, Inc.',
@@ -10,7 +10,7 @@ const MOCK_ASN_INDEX = {
   '3356': 'Level 3 Parent, LLC',
 };
 
-const MOCK_EVENT_FILES = {
+const MOCK_EVENT_FILES: Record<string, any[]> = {
   '/asn/2023-10-26/15169.json': [
     { type: 'LEAK', timestamp: '10:05:12', prefix: '8.8.8.0/24', peer: '2914', details: 'Route leaked via NTT' },
     { type: 'FLAP', timestamp: '12:30:01', prefix: '104.16.0.0/12', peer: '3356', details: 'Unstable path detected' },
@@ -26,7 +26,7 @@ const MOCK_EVENT_FILES = {
   ],
 };
 
-const simulateFetch = (path) => {
+const simulateFetch = (path: string): Promise<any[]> => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (MOCK_EVENT_FILES[path]) {
@@ -39,7 +39,7 @@ const simulateFetch = (path) => {
 };
 
 // --- CIDR FILTERING LOGIC ---
-const isPrefixIncluded = (searchPrefix, targetPrefix) => {
+const isPrefixIncluded = (searchPrefix: string, targetPrefix: string) => {
   if (!searchPrefix || !targetPrefix) return false;
   
   // Normalize user input from URL (e.g., 8.8.8.0-24 -> 8.8.8.0/24)
@@ -68,7 +68,7 @@ export default function App() {
   // Manage routing completely in internal state to avoid iframe blob hash errors
   const [currentPath, setCurrentPath] = useState('/');
 
-  const navigate = (path) => {
+  const navigate = (path: string) => {
     setCurrentPath(path);
   };
 
@@ -176,7 +176,7 @@ function StreamView() {
   );
 }
 
-function ArchiveView({ type, date, id: rawId, navigate }) {
+function ArchiveView({ type, date, id: rawId, navigate }: { type: string, date: string, id: string, navigate: (path: string) => void }) {
   // Normalize ASN input (e.g., AS15169 or ASN15169 -> 15169)
   const id = useMemo(() => {
     if (!rawId) return '';
@@ -185,8 +185,8 @@ function ArchiveView({ type, date, id: rawId, navigate }) {
   }, [rawId, type]);
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [events, setEvents] = useState([]);
+  const [error, setError] = useState<string | null>(null);
+  const [events, setEvents] = useState<any[]>([]);
   const [searchInput, setSearchInput] = useState(id ? id.replace('-', '/') : '');
   const [fetchDebugPath, setFetchDebugPath] = useState('');
 
@@ -207,6 +207,9 @@ function ArchiveView({ type, date, id: rawId, navigate }) {
 
   useEffect(() => {
     setSearchInput(id ? id.replace('-', '/') : '');
+  }, [id]);
+
+  useEffect(() => {
     if (staticPath) {
       setLoading(true);
       setError(null);
@@ -233,7 +236,7 @@ function ArchiveView({ type, date, id: rawId, navigate }) {
     }
   }, [staticPath, id, type]);
 
-  const handleSearch = (e) => {
+  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && searchInput) {
       let safeId = searchInput.trim();
       if (type === 'ASN') {
@@ -245,7 +248,7 @@ function ArchiveView({ type, date, id: rawId, navigate }) {
     }
   };
 
-  const handleDateChange = (e) => {
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newDate = e.target.value;
     if (id) {
       navigate(`/${type.toLowerCase()}/${newDate}/${id}`);
