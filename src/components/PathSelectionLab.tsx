@@ -118,16 +118,16 @@ export function PathSelectionLab() {
         {/* SVG Topology */}
         <div className="lg:col-span-6 p-4 sm:p-5 bg-[var(--surface-diagram)] border-b lg:border-b-0 lg:border-r border-[var(--border)] flex flex-col justify-between gap-4">
           <svg
-            viewBox="0 0 500 280"
+            viewBox="0 0 540 280"
             className="w-full h-auto block"
             role="img"
             aria-label={`BGP path selection graph showing ${decision.winner.label} selected as best path`}
           >
             {/* Candidate edges */}
             {[
-              { id: 'ixp', y: 58, path: 'M 72 140 Q 150 58 250 58 Q 350 58 428 140' },
-              { id: 'transitA', y: 140, path: 'M 72 140 L 428 140' },
-              { id: 'transitB', y: 222, path: 'M 72 140 Q 150 222 250 222 Q 350 222 428 140' },
+              { id: 'ixp', y: 56, path: 'M 104 140 Q 152 56 196 56 L 344 56 Q 388 56 436 140' },
+              { id: 'transitA', y: 140, path: 'M 104 140 L 436 140' },
+              { id: 'transitB', y: 224, path: 'M 104 140 Q 152 224 196 224 L 344 224 Q 388 224 436 140' },
             ].map((edge) => {
               const route = routes.find((r) => r.id === edge.id)!;
               const isWinner = decision.winner.id === edge.id;
@@ -139,22 +139,22 @@ export function PathSelectionLab() {
                     stroke={isWinner ? route.color : 'var(--diag-edge)'}
                     strokeWidth={isWinner ? 3 : 1.5}
                     strokeDasharray={isWinner ? '8 5' : '4 4'}
-                    opacity={isWinner ? 1 : 0.48}
+                    opacity={isWinner ? 1 : 0.5}
                     className={isWinner ? 'svg-flow' : ''}
                   />
                   {/* Mid-node box */}
                   <rect
-                    x="182"
-                    y={edge.y - 22}
-                    width="136"
-                    height="44"
+                    x="196"
+                    y={edge.y - 23}
+                    width="148"
+                    height="46"
                     rx="6"
                     fill="var(--diag-node-bg)"
                     stroke={isWinner ? route.color : 'var(--diag-node-stroke)'}
                     strokeWidth={isWinner ? 2 : 1.2}
                   />
                   <text
-                    x="250"
+                    x="270"
                     y={edge.y - 4}
                     textAnchor="middle"
                     fill={isWinner ? route.color : 'var(--diag-label)'}
@@ -166,7 +166,7 @@ export function PathSelectionLab() {
                     {route.label.toUpperCase()}
                   </text>
                   <text
-                    x="250"
+                    x="270"
                     y={edge.y + 13}
                     textAnchor="middle"
                     fill="var(--diag-sublabel)"
@@ -181,16 +181,18 @@ export function PathSelectionLab() {
 
             {/* Source router */}
             <g>
-              <circle
-                cx="56"
-                cy="140"
-                r="24"
+              <rect
+                x="12"
+                y="116"
+                width="92"
+                height="48"
+                rx="6"
                 fill="var(--diag-node-bg)"
                 stroke="var(--signal-cyan)"
                 strokeWidth="2"
               />
               <text
-                x="56"
+                x="58"
                 y="137"
                 textAnchor="middle"
                 fill="var(--diag-label)"
@@ -198,14 +200,14 @@ export function PathSelectionLab() {
                 fontFamily="var(--font-mono)"
                 fontWeight="700"
               >
-                LOCAL
+                LOCAL AS
               </text>
               <text
-                x="56"
-                y="150"
+                x="58"
+                y="152"
                 textAnchor="middle"
                 fill="var(--diag-sublabel)"
-                fontSize="9"
+                fontSize="9.2"
                 fontFamily="var(--font-mono)"
               >
                 AS64500
@@ -214,16 +216,18 @@ export function PathSelectionLab() {
 
             {/* Destination */}
             <g>
-              <circle
-                cx="444"
-                cy="140"
-                r="24"
+              <rect
+                x="436"
+                y="116"
+                width="92"
+                height="48"
+                rx="6"
                 fill="var(--diag-node-bg)"
                 stroke={decision.winner.color}
                 strokeWidth="2"
               />
               <text
-                x="444"
+                x="482"
                 y="137"
                 textAnchor="middle"
                 fill="var(--diag-label)"
@@ -234,11 +238,11 @@ export function PathSelectionLab() {
                 DEST
               </text>
               <text
-                x="444"
-                y="150"
+                x="482"
+                y="152"
                 textAnchor="middle"
                 fill="var(--diag-sublabel)"
-                fontSize="8.5"
+                fontSize="8.8"
                 fontFamily="var(--font-mono)"
               >
                 203.0.113/24

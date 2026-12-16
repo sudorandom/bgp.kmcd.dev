@@ -30,8 +30,9 @@ export function GossipVisualizer() {
   const leftHopPath = '[200, 100]';
   const rightHopPath = isPrepend ? '[300, 100, 100, 100]' : '[300, 100]';
   const leafLeftPath = '[400, 200, 100]';
-  const leafMidPath = isPrepend ? '[500, 200, 100]' : '[500, 200, 100]';
-  const leafRightPath = isPrepend ? '[600, 300, 100, 100, 100]' : '[600, 300, 100]';
+  const leafMidPath = '[500, 200, 100]';
+  const leafRightMidPath = isPrepend ? '[600, 300, 100x3]' : '[600, 300, 100]';
+  const leafRightPath = isPrepend ? '[700, 300, 100x3]' : '[700, 300, 100]';
 
   return (
     <div className="hud-panel overflow-hidden">
@@ -92,30 +93,29 @@ export function GossipVisualizer() {
       {/* SVG Topology */}
       <div className="p-4 sm:p-5 bg-[var(--surface-diagram)]">
         <svg
-          viewBox="0 0 640 310"
+          viewBox="0 0 680 330"
           className="w-full h-auto block"
           role="img"
           aria-label="Interactive diagram of BGP gossip propagation, reverse data flow, and AS-Path prepending"
         >
-          {/* Subtle coordinate grid */}
           <defs>
-            <pattern id="gossip-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <pattern id="gossip-grid" width="34" height="34" patternUnits="userSpaceOnUse">
               <path
-                d="M 32 0 L 0 0 0 32"
+                d="M 34 0 L 0 0 0 34"
                 fill="none"
                 stroke="var(--diag-grid)"
                 strokeWidth="0.6"
               />
             </pattern>
           </defs>
-          <rect width="640" height="310" fill="url(#gossip-grid)" rx="6" />
+          <rect width="680" height="330" fill="url(#gossip-grid)" rx="6" />
 
           {/* Edges: Hop 1 */}
           <line
-            x1="320"
-            y1="56"
-            x2="180"
-            y2="146"
+            x1="340"
+            y1="62"
+            x2="205"
+            y2="152"
             stroke={
               isTraffic
                 ? 'var(--signal-live)'
@@ -128,10 +128,10 @@ export function GossipVisualizer() {
             className={isTraffic ? 'svg-flow-reverse' : hop1Active ? 'svg-flow' : ''}
           />
           <line
-            x1="320"
-            y1="56"
-            x2="460"
-            y2="146"
+            x1="340"
+            y1="62"
+            x2="475"
+            y2="152"
             stroke={
               isPrepend
                 ? 'var(--signal-amber)'
@@ -148,10 +148,10 @@ export function GossipVisualizer() {
 
           {/* Edges: Hop 2 */}
           <line
-            x1="180"
-            y1="146"
+            x1="205"
+            y1="152"
             x2="95"
-            y2="246"
+            y2="256"
             stroke={
               isTraffic
                 ? 'var(--signal-live)'
@@ -164,10 +164,10 @@ export function GossipVisualizer() {
             className={isTraffic ? 'svg-flow-reverse' : hop2Active ? 'svg-flow' : ''}
           />
           <line
-            x1="180"
-            y1="146"
-            x2="265"
-            y2="246"
+            x1="205"
+            y1="152"
+            x2="262"
+            y2="256"
             stroke={
               isPrepend && hop2Active
                 ? 'var(--signal-live)'
@@ -175,15 +175,15 @@ export function GossipVisualizer() {
                   ? 'var(--signal-cyan)'
                   : 'var(--diag-edge)'
             }
-            strokeWidth={hop2Active && !isTraffic ? 2.3 : 1.5}
+            strokeWidth={hop2Active && !isTraffic ? 2.4 : 1.5}
             strokeDasharray={hop2Active && !isTraffic ? '7 5' : 'none'}
             className={hop2Active && !isTraffic ? 'svg-flow' : ''}
           />
           <line
-            x1="460"
-            y1="146"
-            x2="375"
-            y2="246"
+            x1="475"
+            y1="152"
+            x2="418"
+            y2="256"
             stroke={
               isPrepend
                 ? 'var(--diag-edge)'
@@ -196,10 +196,10 @@ export function GossipVisualizer() {
             className={hop2Active && !isTraffic && !isPrepend ? 'svg-flow' : ''}
           />
           <line
-            x1="460"
-            y1="146"
-            x2="545"
-            y2="246"
+            x1="475"
+            y1="152"
+            x2="585"
+            y2="256"
             stroke={
               isPrepend
                 ? 'var(--signal-amber)'
@@ -212,39 +212,37 @@ export function GossipVisualizer() {
             className={hop2Active && !isTraffic ? 'svg-flow' : ''}
           />
 
-          {/* Cross-peer link between AS 500 and AS 300 in Prepend mode to show route choice */}
+          {/* Cross-peer backup link in Prepend mode (curves gently below center, clear of labels) */}
           {isPrepend && (
-            <line
-              x1="460"
-              y1="146"
-              x2="265"
-              y2="246"
+            <path
+              d="M 475 152 Q 368 206 262 256"
+              fill="none"
               stroke="var(--signal-amber)"
               strokeWidth="1.5"
-              strokeDasharray="3 4"
-              opacity="0.6"
+              strokeDasharray="4 4"
+              opacity="0.65"
             />
           )}
 
-          {/* Edge annotations */}
+          {/* Callout badges placed cleanly outside the triangle, never crossing edges */}
           {isPrepend && (
             <g>
               <rect
-                x="398"
-                y="76"
-                width="142"
-                height="22"
+                x="472"
+                y="68"
+                width="168"
+                height="24"
                 rx="4"
                 fill="var(--diag-node-bg)"
                 stroke="var(--signal-amber)"
-                strokeWidth="1"
+                strokeWidth="1.1"
               />
               <text
-                x="469"
-                y="91"
+                x="556"
+                y="84"
                 textAnchor="middle"
                 fill="var(--signal-amber)"
-                fontSize="10.5"
+                fontSize="10.2"
                 fontFamily="var(--font-mono)"
                 fontWeight="600"
               >
@@ -256,21 +254,21 @@ export function GossipVisualizer() {
           {isTraffic && (
             <g>
               <rect
-                x="116"
-                y="74"
-                width="136"
-                height="22"
+                x="38"
+                y="68"
+                width="156"
+                height="24"
                 rx="4"
                 fill="var(--diag-node-bg)"
                 stroke="var(--signal-live)"
-                strokeWidth="1"
+                strokeWidth="1.1"
               />
               <text
-                x="184"
-                y="89"
+                x="116"
+                y="84"
                 textAnchor="middle"
                 fill="var(--signal-live)"
-                fontSize="10.5"
+                fontSize="10.2"
                 fontFamily="var(--font-mono)"
                 fontWeight="600"
               >
@@ -281,17 +279,38 @@ export function GossipVisualizer() {
 
           {/* Origin AS 100 */}
           <g>
-            <circle
-              cx="320"
-              cy="56"
-              r="20"
-              fill="var(--signal-cyan-soft)"
-              stroke="var(--signal-cyan)"
-              strokeWidth="2"
+            <rect
+              x="212"
+              y="12"
+              width="256"
+              height="22"
+              rx="4"
+              fill="var(--diag-node-bg)"
+              stroke="var(--border-subtle)"
+              strokeWidth="1"
             />
             <text
-              x="320"
-              y="60"
+              x="340"
+              y="27"
+              textAnchor="middle"
+              fill="var(--signal-cyan)"
+              fontSize="10.5"
+              fontFamily="var(--font-mono)"
+              fontWeight="600"
+            >
+              Originates 203.0.113.0/24 · [100]
+            </text>
+            <circle
+              cx="340"
+              cy="62"
+              r="20"
+              fill="var(--diag-node-bg)"
+              stroke="var(--signal-cyan)"
+              strokeWidth="2.2"
+            />
+            <text
+              x="340"
+              y="66"
               textAnchor="middle"
               fill="var(--diag-label)"
               fontSize="11.5"
@@ -300,32 +319,39 @@ export function GossipVisualizer() {
             >
               AS100
             </text>
-            <text
-              x="320"
-              y="26"
-              textAnchor="middle"
-              fill="var(--signal-cyan)"
-              fontSize="11"
-              fontFamily="var(--font-mono)"
-              fontWeight="600"
-            >
-              Originates 203.0.113.0/24 | Path: [100]
-            </text>
           </g>
 
-          {/* Hop 1: AS 200 & AS 300 */}
+          {/* Hop 1: AS 200 & AS 300 — path labels sit cleanly to the OUTER left/right, zero edge crossing */}
           {[
-            { cx: 180, cy: 146, label: 'AS200', path: leftHopPath, color: isTraffic ? 'var(--signal-live)' : 'var(--signal-cyan)' },
-            { cx: 460, cy: 146, label: 'AS300', path: rightHopPath, color: isPrepend ? 'var(--signal-amber)' : 'var(--signal-cyan)' },
+            {
+              cx: 205,
+              cy: 152,
+              label: 'AS200',
+              path: leftHopPath,
+              color: isTraffic ? 'var(--signal-live)' : 'var(--signal-cyan)',
+              pillX: 78,
+              pillW: 96,
+              side: 'left' as const,
+            },
+            {
+              cx: 475,
+              cy: 152,
+              label: 'AS300',
+              path: rightHopPath,
+              color: isPrepend ? 'var(--signal-amber)' : 'var(--signal-cyan)',
+              pillX: 506,
+              pillW: isPrepend ? 156 : 96,
+              side: 'right' as const,
+            },
           ].map((node) => (
             <g key={node.label}>
               <circle
                 cx={node.cx}
                 cy={node.cy}
-                r="18"
+                r="19"
                 fill="var(--diag-node-bg)"
                 stroke={hop1Active ? node.color : 'var(--diag-node-stroke)'}
-                strokeWidth={hop1Active ? 2 : 1.5}
+                strokeWidth={hop1Active ? 2.2 : 1.5}
               />
               <text
                 x={node.cx}
@@ -340,22 +366,31 @@ export function GossipVisualizer() {
               </text>
               {hop1Active && (
                 <g>
+                  <line
+                    x1={node.side === 'left' ? node.cx - 19 : node.cx + 19}
+                    y1={node.cy}
+                    x2={node.side === 'left' ? node.pillX + node.pillW : node.pillX}
+                    y2={node.cy}
+                    stroke="var(--border-bright)"
+                    strokeWidth="1"
+                    strokeDasharray="2 2"
+                  />
                   <rect
-                    x={node.cx - (isPrepend && node.label === 'AS300' ? 76 : 42)}
-                    y={node.cy + 21}
-                    width={isPrepend && node.label === 'AS300' ? 152 : 84}
-                    height="18"
+                    x={node.pillX}
+                    y={node.cy - 11}
+                    width={node.pillW}
+                    height="22"
                     rx="4"
                     fill="var(--diag-node-bg)"
-                    stroke="var(--border-subtle)"
+                    stroke="var(--border)"
                     strokeWidth="1"
                   />
                   <text
-                    x={node.cx}
-                    y={node.cy + 33}
+                    x={node.pillX + node.pillW / 2}
+                    y={node.cy + 3.5}
                     textAnchor="middle"
                     fill={node.color}
-                    fontSize="10.2"
+                    fontSize="10"
                     fontFamily="var(--font-mono)"
                     fontWeight="600"
                   >
@@ -366,34 +401,34 @@ export function GossipVisualizer() {
             </g>
           ))}
 
-          {/* Hop 2: AS 400, 500, 600, 700 */}
+          {/* Hop 2: AS 400, 500, 600, 700 — labels sit cleanly beneath nodes with generous spacing */}
           {[
             {
               cx: 95,
-              cy: 246,
+              cy: 256,
               label: 'AS400',
               path: leafLeftPath,
               color: isTraffic ? 'var(--signal-live)' : 'var(--signal-cyan)',
-              badge: isTraffic ? 'Sender' : undefined,
+              badge: isTraffic ? 'Packet Sender' : undefined,
             },
             {
-              cx: 265,
-              cy: 246,
+              cx: 262,
+              cy: 256,
               label: 'AS500',
               path: leafMidPath,
               color: isPrepend ? 'var(--signal-live)' : 'var(--signal-cyan)',
               badge: isPrepend ? 'Picks AS200 (3 hops)' : undefined,
             },
             {
-              cx: 375,
-              cy: 246,
+              cx: 418,
+              cy: 256,
               label: 'AS600',
-              path: isPrepend ? '[600, 300, 100x3]' : '[600, 300, 100]',
+              path: leafRightMidPath,
               color: isPrepend ? 'var(--signal-amber)' : 'var(--signal-cyan)',
             },
             {
-              cx: 545,
-              cy: 246,
+              cx: 585,
+              cy: 256,
               label: 'AS700',
               path: leafRightPath,
               color: isPrepend ? 'var(--signal-amber)' : 'var(--signal-cyan)',
@@ -403,10 +438,10 @@ export function GossipVisualizer() {
               <circle
                 cx={node.cx}
                 cy={node.cy}
-                r="17"
+                r="18"
                 fill="var(--diag-node-bg)"
                 stroke={hop2Active ? node.color : 'var(--diag-node-stroke)'}
-                strokeWidth={hop2Active ? 2 : 1.5}
+                strokeWidth={hop2Active ? 2.2 : 1.5}
               />
               <text
                 x={node.cx}
@@ -422,10 +457,10 @@ export function GossipVisualizer() {
               {hop2Active && (
                 <text
                   x={node.cx}
-                  y={node.cy + 32}
+                  y={node.cy + 34}
                   textAnchor="middle"
                   fill={node.color}
-                  fontSize="9.8"
+                  fontSize="10"
                   fontFamily="var(--font-mono)"
                   fontWeight="600"
                 >
@@ -435,10 +470,10 @@ export function GossipVisualizer() {
               {hop2Active && node.badge && (
                 <text
                   x={node.cx}
-                  y={node.cy + 46}
+                  y={node.cy + 50}
                   textAnchor="middle"
                   fill="var(--diag-sublabel)"
-                  fontSize="9.5"
+                  fontSize="9.8"
                   fontFamily="var(--font-sans)"
                   fontWeight="600"
                 >

@@ -231,13 +231,13 @@ function NodeBox({
 function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boolean }) {
   if (id === 'leak') {
     return (
-      <svg viewBox="0 0 600 240" className="w-full h-auto block" role="img" aria-label="BGP valley-free route leak diagram">
+      <svg viewBox="0 0 600 264" className="w-full h-auto block" role="img" aria-label="BGP valley-free route leak diagram">
         {/* Normal Tier-1 peering */}
         <line
           x1="156"
-          y1="62"
+          y1="66"
           x2="444"
-          y2="62"
+          y2="66"
           stroke={active ? 'var(--diag-edge)' : 'var(--signal-live)'}
           strokeWidth={active ? 1.6 : 2.8}
           strokeDasharray={active ? '4 4' : '8 5'}
@@ -246,8 +246,8 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
         {/* Customer links */}
         <line
           x1="120"
-          y1="84"
-          x2="265"
+          y1="88"
+          x2="262"
           y2="176"
           stroke={active ? 'var(--signal-red)' : 'var(--diag-edge)'}
           strokeWidth={active ? 3 : 1.6}
@@ -255,46 +255,71 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
           className={active ? 'svg-flow' : ''}
         />
         <line
-          x1="335"
+          x1="338"
           y1="176"
           x2="480"
-          y2="84"
+          y2="88"
           stroke={active ? 'var(--signal-red)' : 'var(--diag-edge)'}
           strokeWidth={active ? 3 : 1.6}
           strokeDasharray={active ? '8 5' : '4 4'}
           className={active ? 'svg-flow' : ''}
         />
 
+        {/* Top status pill cleanly above peering line */}
+        <rect
+          x="194"
+          y="22"
+          width="212"
+          height="22"
+          rx="4"
+          fill="var(--diag-node-bg)"
+          stroke={active ? 'var(--border)' : 'var(--signal-live-border)'}
+          strokeWidth="1"
+        />
         <text
           x="300"
-          y="46"
+          y="37"
           textAnchor="middle"
           fill={active ? 'var(--diag-sublabel)' : 'var(--signal-live)'}
-          fontSize="10"
+          fontSize="9.6"
           fontFamily="var(--font-mono)"
           fontWeight="600"
         >
-          {active ? 'DIRECT TIER-1 PEERING BYPASSED' : 'NORMAL PEERING (VALLEY-FREE)'}
+          {active ? 'DIRECT PEERING BYPASSED' : 'NORMAL PEERING (VALLEY-FREE)'}
         </text>
+
+        {/* Leak alert pill sits cleanly below AS65050, completely clear of diagonal links */}
         {active && (
-          <text
-            x="300"
-            y="144"
-            textAnchor="middle"
-            fill="var(--signal-red)"
-            fontSize="10.5"
-            fontFamily="var(--font-mono)"
-            fontWeight="700"
-          >
-            LEAKED TRANSIT TRAFFIC FLOODS CUSTOMER LINK
-          </text>
+          <g>
+            <rect
+              x="148"
+              y="230"
+              width="304"
+              height="22"
+              rx="4"
+              fill="var(--diag-node-bg)"
+              stroke="var(--signal-red)"
+              strokeWidth="1.1"
+            />
+            <text
+              x="300"
+              y="245"
+              textAnchor="middle"
+              fill="var(--signal-red)"
+              fontSize="9.6"
+              fontFamily="var(--font-mono)"
+              fontWeight="700"
+            >
+              LEAKED TRANSIT FLOODS CUSTOMER LINK
+            </text>
+          </g>
         )}
 
-        <NodeBox x={100} y={62} title="TIER-1 A" sub="AS3356 (Transit)" stroke="var(--signal-cyan)" />
-        <NodeBox x={500} y={62} title="TIER-1 B" sub="AS2914 (Transit)" stroke="var(--signal-cyan)" />
+        <NodeBox x={100} y={66} title="TIER-1 A" sub="AS3356 (Transit)" stroke="var(--signal-cyan)" />
+        <NodeBox x={500} y={66} title="TIER-1 B" sub="AS2914 (Transit)" stroke="var(--signal-cyan)" />
         <NodeBox
           x={300}
-          y={192}
+          y={194}
           title="AS65050"
           sub={active ? 'Leaking Customer' : 'Stub Customer'}
           stroke={active ? 'var(--signal-red)' : 'var(--diag-node-stroke)'}
@@ -306,35 +331,32 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
   if (id === 'rtbh' || id === 'flowspec') {
     const isFlowspec = id === 'flowspec';
     return (
-      <svg viewBox="0 0 600 240" className="w-full h-auto block" role="img" aria-label={`BGP ${id} DDoS mitigation diagram`}>
-        {/* Attack stream */}
+      <svg viewBox="0 0 600 250" className="w-full h-auto block" role="img" aria-label={`BGP ${id} DDoS mitigation diagram`}>
         <line
           x1="156"
-          y1="66"
+          y1="72"
           x2="244"
-          y2="112"
+          y2="118"
           stroke="var(--signal-red)"
           strokeWidth="2.8"
           strokeDasharray="7 4"
           className="svg-flow"
         />
-        {/* Legitimate stream */}
         <line
           x1="156"
-          y1="174"
+          y1="184"
           x2="244"
-          y2="128"
+          y2="138"
           stroke="var(--signal-live)"
           strokeWidth="2.4"
           strokeDasharray="7 4"
           className="svg-flow"
         />
-        {/* Transit -> Victim */}
         <line
           x1="356"
-          y1="120"
+          y1="128"
           x2="444"
-          y2="120"
+          y2="128"
           stroke={
             !active
               ? 'var(--signal-red)'
@@ -349,11 +371,20 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
 
         {active && (
           <g>
+            <line
+              x1="300"
+              y1="48"
+              x2="300"
+              y2="106"
+              stroke="var(--signal-purple)"
+              strokeWidth="1.2"
+              strokeDasharray="3 3"
+            />
             <rect
-              x="230"
+              x="220"
               y="22"
-              width="140"
-              height="24"
+              width="160"
+              height="26"
               rx="4"
               fill="var(--diag-node-bg)"
               stroke="var(--signal-purple)"
@@ -361,7 +392,7 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
             />
             <text
               x="300"
-              y="38"
+              y="39"
               textAnchor="middle"
               fill="var(--signal-purple)"
               fontSize="10"
@@ -373,18 +404,18 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
           </g>
         )}
 
-        <NodeBox x={100} y={66} title="BOTNET" sub="UDP/123 Flood" stroke="var(--signal-red)" />
-        <NodeBox x={100} y={174} title="CLIENTS" sub="Clean TCP/443" stroke="var(--signal-live)" />
+        <NodeBox x={100} y={72} title="BOTNET" sub="UDP/123 Flood" stroke="var(--signal-red)" />
+        <NodeBox x={100} y={184} title="CLIENTS" sub="Clean TCP/443" stroke="var(--signal-live)" />
         <NodeBox
           x={300}
-          y={120}
+          y={128}
           title="UPSTREAM"
           sub={active ? (isFlowspec ? 'FlowSpec Filtering' : 'Null0 Edge Drop') : 'Forwarding All'}
           stroke={active ? 'var(--signal-purple)' : 'var(--signal-cyan)'}
         />
         <NodeBox
           x={500}
-          y={120}
+          y={128}
           title="TARGET /32"
           sub={active ? (isFlowspec ? 'Online & Clean' : 'Offline, Link Saved') : 'Overloaded'}
           stroke={active ? (isFlowspec ? 'var(--signal-live)' : 'var(--signal-amber)') : 'var(--signal-red)'}
@@ -399,99 +430,109 @@ function SecuritySvg({ id, active }: { id: SecurityScenario['id']; active: boole
   const blocked = isRpki && active;
 
   return (
-    <svg viewBox="0 0 600 240" className="w-full h-auto block" role="img" aria-label="BGP route hijack and RPKI filtering diagram">
-      {/* User -> Transit */}
+    <svg viewBox="0 0 600 264" className="w-full h-auto block" role="img" aria-label="BGP route hijack and RPKI filtering diagram">
       <line
         x1="136"
-        y1="120"
+        y1="126"
         x2="234"
-        y2="120"
+        y2="126"
         stroke={hijacked ? 'var(--signal-red)' : 'var(--signal-live)'}
         strokeWidth="2.8"
         strokeDasharray="8 5"
         className="svg-flow"
       />
-      {/* Transit -> Legitimate AS13335 */}
       <line
         x1="346"
-        y1="110"
+        y1="114"
         x2="444"
-        y2="64"
+        y2="66"
         stroke={hijacked ? 'var(--diag-edge)' : 'var(--signal-live)'}
         strokeWidth={hijacked ? 1.6 : 2.8}
         strokeDasharray={hijacked ? '4 4' : '8 5'}
         className={hijacked ? '' : 'svg-flow'}
       />
-      {/* Transit -> Rogue AS666 */}
       <line
         x1="346"
-        y1="130"
+        y1="138"
         x2="444"
-        y2="176"
+        y2="186"
         stroke={hijacked ? 'var(--signal-red)' : blocked ? 'var(--signal-amber)' : 'var(--diag-edge)'}
         strokeWidth={hijacked ? 3 : 1.6}
         strokeDasharray={hijacked ? '8 5' : '4 4'}
         className={hijacked ? 'svg-flow' : ''}
       />
 
+      {/* Callout pills sit cleanly below the bottom diagonal, never obscuring the connection */}
       {blocked && (
         <g>
           <rect
-            x="358"
-            y="148"
-            width="104"
-            height="22"
+            x="294"
+            y="222"
+            width="136"
+            height="24"
             rx="4"
             fill="var(--diag-node-bg)"
             stroke="var(--signal-live)"
             strokeWidth="1.2"
           />
           <text
-            x="410"
-            y="163"
+            x="362"
+            y="238"
             textAnchor="middle"
             fill="var(--signal-live)"
-            fontSize="9.5"
+            fontSize="9.8"
             fontFamily="var(--font-mono)"
             fontWeight="700"
           >
-            ROA: INVALID DROP
+            ROA: INVALID DROPPED
           </text>
         </g>
       )}
 
       {hijacked && (
-        <text
-          x="410"
-          y="165"
-          textAnchor="middle"
-          fill="var(--signal-red)"
-          fontSize="10"
-          fontFamily="var(--font-mono)"
-          fontWeight="700"
-        >
-          /24 BEATS /23
-        </text>
+        <g>
+          <rect
+            x="294"
+            y="222"
+            width="136"
+            height="24"
+            rx="4"
+            fill="var(--diag-node-bg)"
+            stroke="var(--signal-red)"
+            strokeWidth="1.2"
+          />
+          <text
+            x="362"
+            y="238"
+            textAnchor="middle"
+            fill="var(--signal-red)"
+            fontSize="9.8"
+            fontFamily="var(--font-mono)"
+            fontWeight="700"
+          >
+            /24 BEATS /23 (LPM)
+          </text>
+        </g>
       )}
 
-      <NodeBox x={80} y={120} title="USER ISP" sub="AS64500" stroke="var(--signal-cyan)" />
+      <NodeBox x={80} y={126} title="USER ISP" sub="AS64500" stroke="var(--signal-cyan)" />
       <NodeBox
         x={290}
-        y={120}
+        y={126}
         title="TRANSIT"
         sub={isRpki ? (blocked ? 'ROV Enabled' : 'Checking ROA...') : 'No RPKI Filter'}
         stroke={blocked ? 'var(--signal-live)' : hijacked ? 'var(--signal-red)' : 'var(--signal-cyan)'}
       />
       <NodeBox
         x={500}
-        y={60}
+        y={66}
         title="AS13335"
         sub="Valid: /23"
         stroke="var(--signal-live)"
       />
       <NodeBox
         x={500}
-        y={180}
+        y={186}
         title="AS666"
         sub={active ? 'Rogue: /24' : 'Dormant Attacker'}
         stroke={active ? 'var(--signal-red)' : 'var(--diag-node-stroke)'}

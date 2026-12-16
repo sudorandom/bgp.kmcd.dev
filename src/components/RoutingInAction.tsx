@@ -242,6 +242,7 @@ function DiagramNode({
   sub,
   stroke = 'var(--diag-node-stroke)',
   offline = false,
+  width = 116,
 }: {
   x: number;
   y: number;
@@ -249,14 +250,15 @@ function DiagramNode({
   sub?: string;
   stroke?: string;
   offline?: boolean;
+  width?: number;
 }) {
   return (
-    <g opacity={offline ? 0.45 : 1}>
+    <g opacity={offline ? 0.52 : 1}>
       <rect
-        x={x - 48}
-        y={y - 20}
-        width="96"
-        height="40"
+        x={x - width / 2}
+        y={y - 22}
+        width={width}
+        height="44"
         rx="6"
         fill="var(--diag-node-bg)"
         stroke={offline ? 'var(--signal-red)' : stroke}
@@ -265,7 +267,7 @@ function DiagramNode({
       />
       <text
         x={x}
-        y={sub ? y - 2 : y + 4}
+        y={sub ? y - 3 : y + 4}
         textAnchor="middle"
         fill="var(--diag-label)"
         fontSize="11"
@@ -277,10 +279,10 @@ function DiagramNode({
       {sub && (
         <text
           x={x}
-          y={y + 12}
+          y={y + 13}
           textAnchor="middle"
           fill={offline ? 'var(--signal-red)' : 'var(--diag-sublabel)'}
-          fontSize="9"
+          fontSize="9.2"
           fontFamily="var(--font-sans)"
           fontWeight="600"
         >
@@ -294,34 +296,33 @@ function DiagramNode({
 function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
   if (id === 'anycast') {
     return (
-      <svg viewBox="0 0 560 250" className="w-full h-auto block" role="img" aria-label="Anycast routing failover diagram">
-        {/* User -> Edge -> Frankfurt / Tokyo */}
+      <svg viewBox="0 0 600 264" className="w-full h-auto block" role="img" aria-label="Anycast routing failover diagram">
         <line
-          x1="84"
-          y1="125"
-          x2="210"
-          y2="125"
+          x1="124"
+          y1="132"
+          x2="188"
+          y2="132"
           stroke="var(--signal-cyan)"
           strokeWidth="2.5"
           strokeDasharray="7 5"
           className="svg-flow"
         />
         <line
-          x1="258"
-          y1="115"
-          x2="412"
-          y2="62"
+          x1="304"
+          y1="120"
+          x2="452"
+          y2="70"
           stroke={triggered ? 'var(--signal-red)' : 'var(--signal-live)'}
           strokeWidth={triggered ? 1.8 : 2.8}
           strokeDasharray={triggered ? '4 4' : '8 5'}
           className={triggered ? '' : 'svg-flow'}
-          opacity={triggered ? 0.55 : 1}
+          opacity={triggered ? 0.6 : 1}
         />
         <line
-          x1="258"
-          y1="135"
-          x2="412"
-          y2="188"
+          x1="304"
+          y1="144"
+          x2="452"
+          y2="194"
           stroke={triggered ? 'var(--signal-live)' : 'var(--diag-edge)'}
           strokeWidth={triggered ? 2.8 : 1.6}
           strokeDasharray={triggered ? '8 5' : '4 4'}
@@ -329,32 +330,46 @@ function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
         />
 
         {triggered && (
-          <text
-            x="335"
-            y="76"
-            textAnchor="middle"
-            fill="var(--signal-red)"
-            fontSize="10"
-            fontFamily="var(--font-mono)"
-            fontWeight="700"
-          >
-            WITHDRAWN
-          </text>
+          <g>
+            <rect
+              x="312"
+              y="26"
+              width="92"
+              height="22"
+              rx="4"
+              fill="var(--diag-node-bg)"
+              stroke="var(--signal-red)"
+              strokeWidth="1.1"
+            />
+            <text
+              x="358"
+              y="41"
+              textAnchor="middle"
+              fill="var(--signal-red)"
+              fontSize="9.8"
+              fontFamily="var(--font-mono)"
+              fontWeight="700"
+            >
+              WITHDRAWN
+            </text>
+          </g>
         )}
 
-        <DiagramNode x={60} y={125} label="EU USER" sub="Client" stroke="var(--signal-cyan)" />
-        <DiagramNode x={234} y={125} label="ISP EDGE" sub="AS64500" stroke="var(--signal-cyan)" />
+        <DiagramNode x={66} y={132} label="EU USER" sub="Client" stroke="var(--signal-cyan)" />
+        <DiagramNode x={246} y={132} label="ISP EDGE" sub="AS64500" stroke="var(--signal-cyan)" />
         <DiagramNode
-          x={460}
-          y={62}
+          x={520}
+          y={70}
+          width={136}
           label="1.1.1.0/24"
           sub={triggered ? 'Frankfurt (OFFLINE)' : 'Frankfurt PoP (1 hop)'}
           stroke="var(--signal-live)"
           offline={triggered}
         />
         <DiagramNode
-          x={460}
-          y={188}
+          x={520}
+          y={194}
+          width={136}
           label="1.1.1.0/24"
           sub={triggered ? 'Tokyo PoP (ACTIVE)' : 'Tokyo PoP (2 hops)'}
           stroke={triggered ? 'var(--signal-live)' : 'var(--diag-node-stroke)'}
@@ -365,37 +380,35 @@ function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
 
   if (id === 'routing') {
     return (
-      <svg viewBox="0 0 560 250" className="w-full h-auto block" role="img" aria-label="BGP shortest path selection diagram">
-        {/* Top short path: User -> AS200 -> Origin */}
+      <svg viewBox="0 0 600 264" className="w-full h-auto block" role="img" aria-label="BGP shortest path selection diagram">
         <path
-          d="M 108 125 L 280 62 L 452 125"
+          d="M 124 132 L 300 66 L 476 132"
           fill="none"
           stroke={triggered ? 'var(--signal-live)' : 'var(--diag-edge)'}
           strokeWidth={triggered ? 3 : 1.6}
           strokeDasharray={triggered ? '8 5' : '4 4'}
           className={triggered ? 'svg-flow' : ''}
         />
-        {/* Bottom longer path: User -> AS300 -> AS400 -> Origin */}
         <path
-          d="M 108 125 L 210 192 L 350 192 L 452 125"
+          d="M 124 132 L 222 198 L 378 198 L 476 132"
           fill="none"
           stroke="var(--diag-edge)"
           strokeWidth="1.6"
           strokeDasharray="4 4"
-          opacity={triggered ? 0.4 : 0.85}
+          opacity={triggered ? 0.45 : 0.85}
         />
 
-        <DiagramNode x={60} y={125} label="USER ISP" sub="AS64500" stroke="var(--signal-cyan)" />
+        <DiagramNode x={66} y={132} label="USER ISP" sub="AS64500" stroke="var(--signal-cyan)" />
         <DiagramNode
-          x={280}
-          y={62}
+          x={300}
+          y={66}
           label="AS200"
           sub="2-hop path"
           stroke={triggered ? 'var(--signal-live)' : 'var(--diag-node-stroke)'}
         />
-        <DiagramNode x={210} y={192} label="AS300" sub="3-hop path" />
-        <DiagramNode x={350} y={192} label="AS400" sub="Transit" />
-        <DiagramNode x={496} y={125} label="AS64512" sub="203.0.113/24" stroke="var(--signal-live)" />
+        <DiagramNode x={222} y={198} label="AS300" sub="3-hop path" />
+        <DiagramNode x={378} y={198} label="AS400" sub="Transit" />
+        <DiagramNode x={534} y={132} label="AS64512" sub="203.0.113/24" stroke="var(--signal-live)" />
       </svg>
     );
   }
@@ -430,10 +443,10 @@ function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
         : 'var(--signal-live)';
 
   return (
-    <svg viewBox="0 0 560 250" className="w-full h-auto block" role="img" aria-label={`BGP ${id} simulation diagram`}>
+    <svg viewBox="0 0 600 276" className="w-full h-auto block" role="img" aria-label={`BGP ${id} simulation diagram`}>
       {/* Top path: User <-> AS200 <-> Origin */}
       <path
-        d="M 108 125 L 280 58 L 452 125"
+        d="M 124 138 L 300 74 L 476 138"
         fill="none"
         stroke={
           id === 'withdrawals' && triggered
@@ -446,7 +459,7 @@ function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
         strokeDasharray={
           id === 'withdrawals' && triggered ? '4 5' : topActive ? '8 5' : '4 4'
         }
-        opacity={id === 'withdrawals' && triggered ? 0.5 : 1}
+        opacity={id === 'withdrawals' && triggered ? 0.55 : 1}
         className={
           topActive
             ? id === 'announcing'
@@ -458,7 +471,7 @@ function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
 
       {/* Bottom path: User <-> AS300 <-> Origin */}
       <path
-        d="M 108 125 L 280 192 L 452 125"
+        d="M 124 138 L 300 202 L 476 138"
         fill="none"
         stroke={bottomActive ? bottomColor : 'var(--diag-edge)'}
         strokeWidth={bottomActive ? 2.8 : 1.6}
@@ -472,79 +485,127 @@ function ScenarioSvg({ id, triggered }: { id: string; triggered: boolean }) {
         }
       />
 
-      {/* Contextual link badges */}
+      {/* Contextual link badges placed clear of every edge */}
       {id === 'withdrawals' && triggered && (
-        <text
-          x="366"
-          y="78"
-          textAnchor="middle"
-          fill="var(--signal-red)"
-          fontSize="10"
-          fontFamily="var(--font-mono)"
-          fontWeight="700"
-        >
-          LINK CUT / WITHDRAW
-        </text>
+        <g>
+          <rect
+            x="398"
+            y="40"
+            width="142"
+            height="22"
+            rx="4"
+            fill="var(--diag-node-bg)"
+            stroke="var(--signal-red)"
+            strokeWidth="1.1"
+          />
+          <text
+            x="469"
+            y="55"
+            textAnchor="middle"
+            fill="var(--signal-red)"
+            fontSize="9.8"
+            fontFamily="var(--font-mono)"
+            fontWeight="700"
+          >
+            LINK CUT / WITHDRAW
+          </text>
+        </g>
       )}
       {id === 'asymmetry' && triggered && (
         <>
-          <text
-            x="280"
-            y="28"
-            textAnchor="middle"
-            fill="var(--signal-cyan)"
-            fontSize="10"
-            fontFamily="var(--font-mono)"
-            fontWeight="700"
-          >
-            REQUEST: USER -&gt; AS200 -&gt; ORIGIN
-          </text>
-          <text
-            x="280"
-            y="232"
-            textAnchor="middle"
-            fill="var(--signal-purple)"
-            fontSize="10"
-            fontFamily="var(--font-mono)"
-            fontWeight="700"
-          >
-            REPLY: ORIGIN -&gt; AS300 -&gt; USER
-          </text>
+          <g>
+            <rect
+              x="182"
+              y="12"
+              width="236"
+              height="22"
+              rx="4"
+              fill="var(--diag-node-bg)"
+              stroke="var(--signal-cyan-border)"
+              strokeWidth="1"
+            />
+            <text
+              x="300"
+              y="27"
+              textAnchor="middle"
+              fill="var(--signal-cyan)"
+              fontSize="9.8"
+              fontFamily="var(--font-mono)"
+              fontWeight="700"
+            >
+              REQUEST: USER -&gt; AS200 -&gt; ORIGIN
+            </text>
+          </g>
+          <g>
+            <rect
+              x="188"
+              y="242"
+              width="224"
+              height="22"
+              rx="4"
+              fill="var(--diag-node-bg)"
+              stroke="var(--signal-purple-border)"
+              strokeWidth="1"
+            />
+            <text
+              x="300"
+              y="257"
+              textAnchor="middle"
+              fill="var(--signal-purple)"
+              fontSize="9.8"
+              fontFamily="var(--font-mono)"
+              fontWeight="700"
+            >
+              REPLY: ORIGIN -&gt; AS300 -&gt; USER
+            </text>
+          </g>
         </>
       )}
       {id === 'multipath' && triggered && (
-        <text
-          x="280"
-          y="129"
-          textAnchor="middle"
-          fill="var(--signal-live)"
-          fontSize="10.5"
-          fontFamily="var(--font-mono)"
-          fontWeight="700"
-        >
-          50% / 50% ECMP LOAD SPLIT
-        </text>
+        <g>
+          <rect
+            x="212"
+            y="126"
+            width="176"
+            height="24"
+            rx="4"
+            fill="var(--diag-node-bg)"
+            stroke="var(--signal-live-border)"
+            strokeWidth="1"
+          />
+          <text
+            x="300"
+            y="142"
+            textAnchor="middle"
+            fill="var(--signal-live)"
+            fontSize="10"
+            fontFamily="var(--font-mono)"
+            fontWeight="700"
+          >
+            50% / 50% ECMP LOAD SPLIT
+          </text>
+        </g>
       )}
 
-      <DiagramNode x={60} y={125} label="USER ISP" sub="AS64500" stroke="var(--signal-cyan)" />
+      <DiagramNode x={66} y={138} label="USER ISP" sub="AS64500" stroke="var(--signal-cyan)" />
       <DiagramNode
-        x={280}
-        y={58}
+        x={300}
+        y={74}
         label="AS200"
         sub={id === 'withdrawals' && triggered ? 'Session Down' : 'Peer A'}
         stroke={topActive ? topColor : 'var(--diag-node-stroke)'}
         offline={id === 'withdrawals' && triggered}
       />
       <DiagramNode
-        x={280}
-        y={192}
+        x={300}
+        y={202}
         label="AS300"
         sub={id === 'withdrawals' && triggered ? 'Backup Active' : 'Peer B'}
         stroke={bottomActive ? bottomColor : 'var(--diag-node-stroke)'}
       />
       <DiagramNode
-        x={496}
-        y={125}
+        x={534}
+        y={138}
         label="AS64512"
         sub="203.0.113/24"
         stroke="var(--signal-live)"

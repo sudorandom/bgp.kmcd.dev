@@ -137,9 +137,17 @@ export function FlapDampingVisualizer() {
             strokeWidth="1.2"
             strokeDasharray="5 4"
           />
+          <rect
+            x={width - padR - 98}
+            y={toY(SUPPRESS_THRESHOLD) - 18}
+            width="96"
+            height="15"
+            rx="3"
+            fill="var(--surface-diagram)"
+          />
           <text
             x={width - padR - 4}
-            y={toY(SUPPRESS_THRESHOLD) - 5}
+            y={toY(SUPPRESS_THRESHOLD) - 7}
             textAnchor="end"
             fill="var(--signal-red)"
             fontSize="9.5"
@@ -158,9 +166,17 @@ export function FlapDampingVisualizer() {
             strokeWidth="1.2"
             strokeDasharray="5 4"
           />
+          <rect
+            x={width - padR - 74}
+            y={toY(REUSE_THRESHOLD) - 18}
+            width="72"
+            height="15"
+            rx="3"
+            fill="var(--surface-diagram)"
+          />
           <text
             x={width - padR - 4}
-            y={toY(REUSE_THRESHOLD) - 5}
+            y={toY(REUSE_THRESHOLD) - 7}
             textAnchor="end"
             fill="var(--signal-live)"
             fontSize="9.5"
