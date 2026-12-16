@@ -12,5 +12,5 @@ export default defineConfig({
     globals: true,
     setupFiles: './src/setupTests.ts',
   },
-  base: '/bgp.kmcd.dev/' // Adding base path for GitHub Pages
+  base: '/',
 })

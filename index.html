@@ -1,10 +1,64 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>temp-app</title>
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem('bgp-kmcd-theme');
+        } catch (e) {}
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <title>bgp.kmcd.dev | Visual Guide to Global Internet Routing</title>
+    <meta
+      name="description"
+      content="An interactive visual guide to the Border Gateway Protocol (BGP): routing mechanics, path selection, hijacks, route leaks, link flaps, RPKI security, IPv6 adoption, and internet backbone peering."
+    />
+    <meta name="author" content="Kevin McDonald" />
+    <meta
+      name="keywords"
+      content="BGP, Border Gateway Protocol, RPKI, Route Origin Validation, BGP Hijack, Route Leak, Link Flap, IPv6, IXP, Peering, Autonomous System, Internet Routing"
+    />
+    <meta name="theme-color" content="#03060c" />
+    <link rel="canonical" href="https://bgp.kmcd.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="bgp.kmcd.dev" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://bgp.kmcd.dev/" />
+    <meta property="og:title" content="bgp.kmcd.dev | Visual Guide to Global Internet Routing" />
+    <meta
+      property="og:description"
+      content="Interactive walkthrough of BGP mechanics, path selection, routing anomalies, RPKI validation, IPv6 adoption, and the global internet backbone."
+    />
+    <meta property="og:image" content="https://bgp.kmcd.dev/screenshots/live-pulses.jpg" />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="bgp.kmcd.dev | Visual Guide to Global Internet Routing" />
+    <meta
+      name="twitter:description"
+      content="Interactive walkthrough of BGP mechanics, path selection, routing anomalies, RPKI validation, IPv6 adoption, and the global internet backbone."
+    />
+    <meta name="twitter:image" content="https://bgp.kmcd.dev/screenshots/live-pulses.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://analytics.ahrefs.com/analytics.js"
+      data-key="2eNO7jS4q3dKAsgvccIzbw"
+      async
+    ></script>
   </head>
   <body>
     <div id="root"></div>

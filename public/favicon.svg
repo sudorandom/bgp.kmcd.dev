@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>bgp.kmcd.dev</title>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#03060c" stroke="#24486b" />
+  <path d="M8 22L16 10L24 22" stroke="#5fd4ff" stroke-opacity="0.3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M8 22L16 10L24 22M8 22H24" stroke="#5fd4ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="16" cy="10" r="3" fill="#00f5a0" />
+  <circle cx="8" cy="22" r="2.75" fill="#5fd4ff" />
+  <circle cx="24" cy="22" r="2.75" fill="#c285ff" />
+</svg>
